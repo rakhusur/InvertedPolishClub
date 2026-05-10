@@ -1,0 +1,65 @@
+\documentclass[a4paper]{report}
+\usepackage{fontspec}
+\usepackage[german]{babel}
+\usepackage{microtype}
+\usepackage[parfill]{parskip}
+\usepackage[hidelinks]{hyperref}
+\usepackage{arev} % some suit symbols
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\usepackage{tabularx}
+\usepackage{todonotes}
+
+\setmainfont{texgyrepagella}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic,
+]
+
+% Don’t forget to put a {} in text paragraphs like "Some \mymacro{} stuff" lest the
+% macro eats the blank.
+\definecolor{myGreen}{rgb}{0,0.6,0}
+\newcommand*{\M}{OF}
+\newcommand*{\m}{UF}
+\renewcommand*{\c}{\(\textcolor{myGreen} \clubsuit\)}
+\renewcommand*{\d}{\(\textcolor{orange} \vardiamond\)}
+\newcommand*{\h}{\(\textcolor{red} \varheart\)}
+\newcommand*{\s}{\(\textcolor{blue} \spadesuit\)}
+
+% Hochegestellte (*r*aised) Symbole:
+\newcommand*{\ra}{\textsuperscript a} % 2♢ᵃ, alert
+\newcommand*{\rs}{\textsuperscript s} % 1♣ˢ, Sofortauskunft
+\newcommand*{\rplus}{\textsuperscript +} % 12⁺F
+\newcommand*{\rminus}{\textsuperscript --} % 2⁻♡
+\newcommand*{\rka}{\textsuperscript ?} % 3♡^? Muss man das alertieren ;)?
+
+% A table with two columns for bids and explanation.
+% A different colspec can be used by passing an optional argument, e.g.
+% \begin{bids}[llX] for three columns.
+% For subtrees, prefer `\subbids` for better spacing.
+\NewDocumentEnvironment{bids}{ O{l >{\raggedright\arraybackslash}X} }{%
+  \bgroup
+  \def\arraystretch{1.5}
+  \tabularx{\linewidth}{#1}
+}{%
+  \endtabularx
+  \egroup
+}
+
+\newcommand{\subbids}[1]{%
+  \begin{tabularx}{\hsize}{@{} l >{\raggedright\arraybackslash}X}
+    #1
+  \end{tabularx}
+}
+
+\NewDocumentCommand{\tbd}{m}{\textcolor{red}{\textbf{TBD: }#1}}
+\NewDocumentEnvironment{tbdblock}{}
+  {
+    \color{red}\textbf{TBD: }\ignorespaces
+  }
+  {}
+
+\title{Inverted Polish Club}
+
+\begin{document}
